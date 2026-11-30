@@ -36,7 +36,7 @@
     "@burdenoff/toolchain": "2026.1107.14",
     "@types/bun": "^1.4.4",
     "@vibecontrols/vibe-plugin-storage": "2026.601.1",
-    "eslint": "^9.39.5",
+    "eslint": "^10.16.0",
     "knip": "^6.44.1",
     "rimraf": "^6.1.4",
     "typescript": "6.0.3"
