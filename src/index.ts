@@ -17,6 +17,7 @@
  * compatibility with the `vibe-plugin-storage` peer registry.
  */
 
+import { readFileSync } from "node:fs";
 import {
   type HostServices,
   type ProfileContext,
@@ -36,7 +37,22 @@ import { createSkalexAgentDatabase } from "./skalex.adapter.js";
 export { createSkalexAgentDatabase } from "./skalex.adapter.js";
 
 const PLUGIN_NAME = "storage-skalex";
-const PLUGIN_VERSION = "2026.509.3";
+function readPackageVersion(): string {
+  try {
+    const pkgPath = new URL("../package.json", import.meta.url);
+    const parsed = JSON.parse(readFileSync(pkgPath, "utf-8")) as {
+      version?: unknown;
+    };
+    if (typeof parsed.version === "string" && parsed.version.trim()) {
+      return parsed.version.trim();
+    }
+  } catch {
+    /* fallback below if package.json is unavailable */
+  }
+  return "0.0.0";
+}
+
+const PLUGIN_VERSION = readPackageVersion();
 
 export const createPlugin: VibePluginFactory = (
   ctx: ProfileContext,
